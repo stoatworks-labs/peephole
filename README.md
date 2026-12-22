@@ -170,10 +170,11 @@ xattr -dr com.apple.quarantine /Applications/Peephole.app
 
 Windows installers are unsigned, so SmartScreen will warn on first run.
 
-The first time you press Start, macOS and Windows will ask for camera access.
-If you say no, the app can't ask again. The setting then lives in **System
-Settings ▸ Privacy & Security ▸ Camera** or **Settings ▸ Privacy & security ▸
-Camera**, and the app says so when it's refused.
+macOS asks for camera access the first time the app opens, and Windows the first
+time you press Start. If you say no, the app can't ask again. The setting then
+lives in **System Settings ▸ Privacy & Security ▸ Camera** or **Settings ▸
+Privacy & security ▸ Camera**, and the app says so when it's refused. On macOS
+it also reminds you at launch until you turn it on or tell it not to.
 
 ## What it does not do
 

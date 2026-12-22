@@ -124,9 +124,10 @@ run in Terminal. Drag it into Applications and open it.
 **On Windows, SmartScreen will warn you** the first time, because the installer
 isn't signed. *More info* then *Run anyway*.
 
-**The first Start asks for the camera**, and that permission belongs to the
-operating system rather than to Peephole. If you refuse it, the app can't ask
-again. The switch is in **System Settings ▸ Privacy & Security ▸ Camera** on
+**macOS asks for the camera the first time you open Peephole**, and Windows the
+first time you press Start. That permission belongs to the operating system
+rather than to Peephole. If you refuse it, the app can't ask again; on macOS it
+reminds you at launch until you turn it on or tell it not to. The switch is in **System Settings ▸ Privacy & Security ▸ Camera** on
 macOS, and **Settings ▸ Privacy & security ▸ Camera** on Windows. On Linux
 there's no prompt; access depends on your user being able to read the device,
 which normally means being in the `video` group.

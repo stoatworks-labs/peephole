@@ -34,6 +34,7 @@ import {
 import { existsSync } from 'node:fs'
 import { join, normalize, sep } from 'node:path'
 import { pathToFileURL } from 'node:url'
+import { checkPermissionsAtLaunch } from './permissions'
 
 const isMac = process.platform === 'darwin'
 
@@ -369,6 +370,16 @@ if (!app.requestSingleInstanceLock()) {
     mainWindow.on('closed', () => {
       mainWindow = null
     })
+    // Start asks for the camera too, through peephole:request-camera. macOS
+    // shows one prompt however many times it is asked while that one is up.
+    mainWindow.once('show', () =>
+      checkPermissionsAtLaunch([
+        {
+          kind: 'camera',
+          why: 'Without it, Peephole cannot show any camera or capture card.',
+        },
+      ]),
+    )
 
     app.on('activate', () => {
       if (BrowserWindow.getAllWindows().length === 0) {
